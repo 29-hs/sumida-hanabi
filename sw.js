@@ -1,8 +1,8 @@
-const base=self.registration.scope,prefix='hanabi-'+new URL(base).pathname+'-',id=prefix+'9b4baeece6'
-const paths=['./','./hanabi.js?v=2','./sumida.bin?v=2','./icon-192.png','./icon-512.png','./manifest.webmanifest']
+const base=self.registration.scope,prefix='hanabi-'+new URL(base).pathname+'-',id=prefix+'be4709898e'
+const paths=['./','./hanabi.js?v=3','./sumida.bin?v=2','./icon-192.png','./icon-512.png','./manifest.webmanifest']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(id)
- await cache.addAll(paths.map(path=>new Request(new URL(path,base),{cache:'no-cache'})))
+ await cache.addAll(paths.map(path=>new Request(new URL(path,base),{cache:path.includes('?v=')?'force-cache':'no-cache'})))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
