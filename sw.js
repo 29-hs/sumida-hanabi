@@ -1,12 +1,12 @@
-const id='hanabi-df42addb91',base=self.registration.scope
-const paths=['./','./hanabi.js','./sumida.bin','./icon-192.png','./icon-512.png','./manifest.webmanifest']
+const base=self.registration.scope,prefix='hanabi-'+new URL(base).pathname+'-',id=prefix+'9b4baeece6'
+const paths=['./','./hanabi.js?v=2','./sumida.bin?v=2','./icon-192.png','./icon-512.png','./manifest.webmanifest']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(id)
- await cache.addAll(paths.map(path=>new Request(new URL(path,base),{cache:'reload'})))
+ await cache.addAll(paths.map(path=>new Request(new URL(path,base),{cache:'no-cache'})))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith('hanabi-')&&key!==id)await caches.delete(key)
+ for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==id)await caches.delete(key)
  await self.clients.claim()
 })()))
 self.addEventListener('fetch',event=>{
