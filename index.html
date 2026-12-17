@@ -95,7 +95,22 @@ button:active{transform:scale(.955)}
 @media(max-width:490px){#panel{padding:22px 16px}.tools{gap:2px}#meter{gap:2px}#meter i{width:8px}#panel h2{font-size:19px}.brand h1{font-size:16px}.tools .round{width:35px;height:38px}#panel .row{font-size:14px}}
 @media(max-width:344px){.brand h1{font-size:14px}.tools .round{width:31px}}
 
-</style><script>window.hanabiModel=fetch('./sumida.bin?v=2',{cache:'force-cache'}).catch(()=>null)</script></head><body>
+#duo{position:fixed;inset:0;pointer-events:none;z-index:5}
+#duo button,#duo span,.roomCode{font:13px system-ui;color:#fff4dd;background:#080f20aa;border:1px solid #ffefd447;border-radius:24px;letter-spacing:.06em}
+#duo button{position:absolute;pointer-events:auto;min-height:38px;padding:0 14px}
+#duo span{position:absolute;padding:4px 11px;transform:translate(-50%,-100%);font-size:12px;white-space:nowrap}
+#duo #pairStatus{left:50%;top:max(23px,env(safe-area-inset-top));transform:translateX(-50%);white-space:nowrap}
+#duo #stick,#duo #face{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 82px)}
+#duo #stick{left:4vw;width:86px;height:86px;border-radius:50%;touch-action:none;background:#c2dfff10}
+#stick i{display:block;position:absolute;inset:25px;background:#fff8e5a0;border-radius:50%}
+#duo #face{right:4vw}
+.roomCode{width:100%;padding:14px;margin:10px auto;user-select:text}
+#linkText{overflow-wrap:anywhere}
+body.hidden #duo,body.idle #duo.paired,body.idle #duo :is(span,#stick,#face){visibility:hidden}
+@media(max-width:840px){#duo #pairStatus{top:calc(72px + env(safe-area-inset-top));font-size:11px;min-height:29px}#duo #stick{width:72px;height:72px}#stick i{inset:21px}}
+@media(max-height:490px){#duo #pairStatus{top:10px}#duo #stick,#duo #face{bottom:67px}}
+
+</style><script>window.hanabiModel=fetch('./sumida.bin?v=5',{cache:'force-cache'}).catch(()=>null)</script></head><body>
 <div id="view"></div><div id="ui"><header><div class="brand"><div class="stamp">東<br>京</div><div><h1>隅田川花火大会</h1><small>SUMIDA RIVER　／　TOKYO</small><div id="company"></div></div></div>
 <div class="tools">
 <button id="reset" class="round" title="回到推荐构图" aria-label="回到推荐构图"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.6 7.1M4 4v6h6"/><circle cx="12" cy="12" r="2"/></svg></button>
@@ -114,5 +129,5 @@ button:active{transform:scale(.955)}
 <div class="summary"><button id="thumbBtn"><img id="thumb" alt="刚刚拍下的花火"></button><div><div id="badge"></div><div id="title"></div><div id="grade"></div></div></div>
 <div id="parts"></div><div class="actions"><button id="inspect">查看</button><button id="download">保存</button><button id="share">分享</button></div></aside><div id="notice"></div>
 <dialog id="panel"><button class="round" id="close" title="返回"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="content"></div></dialog>
-<div id="loading">隅田川　·　正在载入夜景</div><script src="./hanabi.js?v=3"></script></body></html>
+<div id="loading">隅田川　·　正在载入夜景</div><script src="./hanabi.js?v=5"></script></body></html>
 
