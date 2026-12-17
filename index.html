@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#060b1b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="隅田川花火"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><title>隅田川花火大会 · HANABI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060b1b;color:#fffcf2;font:14px 'Microsoft YaHei UI','PingFang SC',sans-serif;overflow:hidden;user-select:none;--edge:clamp(20px,3vw,62px);--serif:'Songti SC','Yu Mincho','SimSun',serif}
+#view,#ui,#flash,#loading{position:fixed;inset:0}#view canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#view canvas:active{cursor:grabbing}
+#loading{display:grid;place-items:center;background:#060b1b;letter-spacing:.3em;z-index:8}
+#ui{background:linear-gradient(180deg,#02051569,transparent 17%, transparent 77%,#020513bb);pointer-events:none;transition:opacity .45s;text-shadow:0 1px 6px #050717}
+button{background:none;font:inherit;color:inherit;border:none;padding:0;cursor:pointer;pointer-events:auto;transition:background .2s,transform .22s;display:inline-flex;align-items:center;justify-content:center;gap:9px}button:hover{background:#a7c6ff25}button:active{transform:scale(.96)}button:focus-visible{outline:2px solid #fff}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:center}
+header{top:calc(var(--edge)*.82)}footer{bottom:calc(var(--edge)*.82)}
+.brand,.tools,.switch,.pair{display:flex;align-items:center}.brand{gap:15px}.stamp{background:#ba382d;display:flex;flex-direction:column;justify-content:center;text-align:center;width:27px;height:46px;padding:3px;color:#fff4df;font:17px/1 var(--serif);border-radius:3px;outline:1px solid #ffdbbf99;outline-offset:-3px;text-shadow:none}
+h1,h2,p{margin:0}h1,h2{font:normal 26px/1.25 var(--serif);letter-spacing:.17em}small{display:block;margin-top:7px;font:10px/1.15 Arial,sans-serif;letter-spacing:.32em;color:#dfebffcb}.tools{gap:10px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.round{width:42px;height:42px;border:1px solid #e5efff47;border-radius:100%;background:#0a12223d;backdrop-filter:blur(9px)}
+.switch{gap:14px}.switch .round{width:33px;height:33px}.switch svg{width:16px}
+#place{font:19px var(--serif);letter-spacing:.14em}.caption{text-align:center;min-width:105px}.caption small{font-size:10px;letter-spacing:.23em}
+#shoot{position:absolute;bottom:calc(var(--edge)*.74);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+#shutter{width:64px;height:64px;color:#171c2b;background:#fffdf4;border:4px solid #101522;outline:1.5px solid white;border-radius:50%;box-shadow:0 0 20px #0004}#shutter:hover{background:#ffcf99}#shutter svg{width:26px;height:26px}#shoot span{font-size:12px;letter-spacing:.14em;color:#f0f5ff}
+#album{padding:9px 12px;border-radius:8px;gap:16px;text-align:right}#album b{font-weight:400;letter-spacing:.11em}#album svg{width:24px;height:24px}#meter{display:flex;gap:4px;margin-top:9px}#meter i{width:17px;height:3px;background:#fff5;border-radius:8px}
+#flash{background:white;opacity:0;pointer-events:none}#notice{position:fixed;top:15%;left:50%;transform:translate(-50%,-10px);opacity:0;transition:.3s;pointer-events:none;border:1px solid #adb4d533;padding:12px 22px;background:#0c122ad6;backdrop-filter:blur(12px);border-radius:24px;white-space:nowrap;font-size:13px;letter-spacing:.07em}#notice.show{opacity:1;transform:translate(-50%,0)}
+body.hidden #ui{opacity:0}body.hidden #ui button{pointer-events:none}body.hidden canvas{cursor:none!important}
+dialog{background:#091126ed;color:#faf6ed;backdrop-filter:blur(24px);width:min(600px,94vw);border:1px solid #ffffff38;border-radius:19px;padding:32px;box-shadow:0 30px 120px #03061599}dialog::backdrop{background:#04081a70}
+#close{position:absolute;right:22px;top:22px;width:34px;height:34px}dialog p{line-height:1.85;margin:18px 0;color:#cad4ea;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #fff2}kbd{border:1px solid #fff4;font:13px Arial,sans-serif;display:inline-block;padding:4px 9px;margin:0 3px;border-radius:5px;background:#ffffff0a}
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.card{flex-direction:column;align-items:stretch;text-align:left;gap:6px;font-size:12px;padding-bottom:6px;border-radius:6px}.card img,.empty{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:6px}.empty{display:grid;place-items:center;background:#ffffff09;font-size:30px;color:#ffffff47}
+#save{background:#fff8e8;color:#101629;padding:11px 18px;border-radius:30px}#large{width:100%;max-height:54vh;object-fit:contain;margin:18px 0}.pair{justify-content:space-between}
+@media(max-width:710px),(max-height:530px){body{--edge:16px}h1{font-size:18px}.stamp{width:21px;height:36px;font-size:13px}.brand{gap:8px}small{font-size:8px;margin-top:4px;letter-spacing:.18em}.tools{gap:5px}.round{width:34px;height:34px}svg{width:17px;height:17px}.switch{gap:5px}.switch .round{width:26px;height:26px}#place{font-size:14px}.caption{min-width:66px}.caption small{font-size:8px}#shutter{width:46px;height:46px}#shutter svg{width:20px;height:20px}#shoot span{font-size:10px}#album{gap:7px;padding:5px}#album b{font-size:12px}#meter i{width:12px}#album svg{width:17px}dialog{padding:24px 17px}.row{font-size:12px;padding:9px 0}#gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){#album svg,.stamp,#shoot span{display:none}.tools{gap:4px}h1{letter-spacing:.08em}.switch{gap:3px}.caption{min-width:56px}#place{letter-spacing:0}header{align-items:flex-start}#notice{font-size:11px;padding:10px}}
+#flash{background:#02040d;z-index:1;pointer-events:none}#ui{z-index:2}#notice{top:auto;bottom:19%;z-index:6;background:#080d1fe0;font-size:13px}#result{position:fixed;z-index:4;width:min(326px,calc(100vw - 32px));right:var(--edge);bottom:calc(var(--edge) + 83px);border:1px solid #ffffff3d;background:linear-gradient(125deg,#161d2bee,#090f1df5);backdrop-filter:blur(18px);border-radius:14px;padding:13px;box-shadow:0 16px 55px #0007;opacity:0;pointer-events:none;transition:opacity .22s, transform .26s;transform:translateY(12px);visibility:hidden}
+#result.revealed{opacity:1;pointer-events:auto;transform:none;visibility:visible}
+#result .summary{display:flex;align-items:center;gap:14px}
+#thumb{width:114px;height:71px;display:block;border-radius:6px;object-fit:cover}
+#badge{font-size:11px;color:#f6bf7f;letter-spacing:.15em}#title{font:18px var(--serif);letter-spacing:.1em;margin:5px 0}#grade{font:14px Georgia,serif}#parts,#feedback{font-size:12px;color:#d1dbed;line-height:1.6;text-align:center;margin:12px 0}
+#dismiss{position:absolute;right:9px;top:8px;font-size:20px;color:#feffffb5;height:25px;width:25px}
+#result .actions{display:flex;align-items:center;gap:6px}#result .actions button{flex:1;border-radius:6px;padding:8px 2px;background:#ffffff0d;font-size:13px;letter-spacing:.18em}#result .actions button:hover{background:#ffffff28}#result .actions #download{background:#f8e8d2;color:#281c11}
+#meter{justify-content:space-between;gap:5px;margin-top:7px}
+#meter i{width:13px;height:7px;border:1px solid #ffffff87;background:#08162c92;border-radius:2px}
+body.hidden #result,body.hidden #notice,body.hidden #ui,body.idle footer,body.idle #shoot{opacity:0;visibility:hidden;pointer-events:none}
+body.clean #ui{transition:none}
+footer,#shoot{transition:opacity .75s}#result[hidden]{display:none}
+@media(max-width:590px),(max-height:530px){#reset{display:none}#result{bottom:83px;right:16px}#meter{gap:3px}#meter i{width:10px;height:6px}}
+@media(max-height:420px){#result{bottom:18px;right:14px;width:255px}#parts{font-size:10px}#thumb{width:100px;height:65px}}
+
+
+html,body{overscroll-behavior:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#large{user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+body{--left:max(var(--edge),env(safe-area-inset-left));--right:max(var(--edge),env(safe-area-inset-right));--top:calc(13px + env(safe-area-inset-top));--bottom:calc(13px + env(safe-area-inset-bottom));font-size:16px}
+header,footer{left:var(--left);right:var(--right)}
+header{top:var(--top)}footer,#shoot{bottom:var(--bottom)}
+#shoot span,.caption small{display:none}
+#reset{display:inline-flex}
+#shutter{width:58px;height:58px}
+#shutter svg{width:25px;height:25px}
+#spots,#album,#offline{border:1px solid #fbf5e63d;background:#0309198c;backdrop-filter:blur(7px);border-radius:25px;padding:0 13px;min-height:44px;gap:6px}
+#spots svg{width:17px}#place,#album b{font:14px/1.1 'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:.04em}
+#album svg{display:none}#meter{margin-top:4px}
+#offline{position:absolute;left:var(--left);top:calc(var(--top) + 59px);font-size:12px;min-height:32px;padding:0 10px;gap:5px}
+#offline.ready svg{color:#9ce6d8}#offline svg{width:15px;height:15px}
+#result{bottom:calc(var(--bottom) + 68px);right:var(--right)}#dismiss{width:36px;height:36px}
+dialog{max-height:85vh;max-height:85dvh;overflow-y:auto;touch-action:pan-y;padding:26px 20px}
+dialog p,.row{font-size:15px}.row{gap:5px}#close{right:12px;top:15px;width:40px;height:40px}
+.wide{width:100%;border-radius:16px;padding:13px;background:#faf2de;color:#101524}
+.spots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.spot{padding:19px 0;flex-direction:column;font:18px var(--serif);border:1px solid #fff3;border-radius:12px}
+.spot small{font:13px sans-serif;letter-spacing:.1em;color:#cad3e3}
+.chosen{border-color:#efc18c;background:#e3b17e14;color:#efc18c}
+body.idle #offline{display:none}
+#loading{text-align:center;padding:12%;line-height:1.8;letter-spacing:.12em}
+@media(max-width:650px),(max-height:540px){.round{width:38px;height:38px}.brand small{display:none}.tools{gap:5px}.brand h1{font-size:18px;letter-spacing:.04em}.stamp{display:none}#offline{top:calc(var(--top) + 46px)}header{align-items:center}#album{min-width:89px}#notice{max-width:94vw;font-size:13px;white-space:normal;text-align:center;width:max-content}#result .actions button{font-size:14px;min-height:40px}}
+@media(max-width:370px){body{--edge:10px}.round{width:35px;height:35px}.brand h1{font-size:16px}#spots,#album{padding:0 9px}#spots svg{display:none}}
+@media(max-height:490px){body{--top:calc(7px + env(safe-area-inset-top));--bottom:max(9px,env(safe-area-inset-bottom))}#shutter{width:48px;height:48px}#result{width:253px}#thumb{width:91px;height:55px}#parts{font-size:11px;margin:7px 0}#large{max-height:43vh;margin:10px 0}.spot{padding:12px 0}#offline{top:calc(var(--top) + 45px)}}
+
+
+#ui{transition:opacity .68s}
+body.idle #ui,body.idle #ui button,body.quiet #album,body.quiet #shoot{opacity:0;visibility:hidden;pointer-events:none}
+#company{font-size:12px;color:#f8d7a7;letter-spacing:.11em;margin-top:5px}
+#company:empty{display:none}
+button:active{transform:scale(.955)}
+#panel{max-height:calc(95dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+#panel h2{font-size:21px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
+.modes button,#panel select{font:15px/1.52 'PingFang SC','Microsoft YaHei',sans-serif;padding:10px 6px;color:#eee8da;background:#ffffff08;border:1px solid #fff2;border-radius:10px}
+#panel option{background:#101929;color:#fff}
+.modes button.chosen{color:#ffd4a0;background:#ffc89611;border-color:#d7ad72aa}
+#panel .row{min-height:44px;display:flex;justify-content:space-between;align-items:center}
+#panel .aside,#panel .section{font-size:13px;line-height:1.7;color:#aab9d0}
+#panel .section{color:#efc288}
+#panel input{width:52%;accent-color:#ebbb86}
+#linkText{word-break:break-all;user-select:text;-webkit-user-select:text}
+#notice{white-space:pre-line;text-align:center;line-height:1.8}
+#feedback{white-space:pre-line}
+#meter i{width:11px}
+#result.new #badge{animation:stampIn .7s ease-out}
+@keyframes stampIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:490px){#panel{padding:22px 16px}.tools{gap:2px}#meter{gap:2px}#meter i{width:8px}#panel h2{font-size:19px}.brand h1{font-size:16px}.tools .round{width:35px;height:38px}#panel .row{font-size:14px}}
+@media(max-width:344px){.brand h1{font-size:14px}.tools .round{width:31px}}
+
+</style></head><body>
+<div id="view"></div><div id="ui"><header><div class="brand"><div class="stamp">東<br>京</div><div><h1>隅田川花火大会</h1><small>SUMIDA RIVER　／　TOKYO</small><div id="company"></div></div></div>
+<div class="tools">
+<button id="reset" class="round" title="回到推荐构图" aria-label="回到推荐构图"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.6 7.1M4 4v6h6"/><circle cx="12" cy="12" r="2"/></svg></button>
+<button id="sound" class="round" title="开启声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="wave" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<button id="help" class="round" title="夏夜设定与联机" aria-label="夏夜设定与联机"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 10h5m3 0h4M6 15h2m3 0h7"/><circle cx="12.5" cy="10" r="1.5"/><circle cx="9.5" cy="15" r="1.5"/></svg></button>
+<button id="full" class="round" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+</div></header><button id="offline" aria-label="离线游玩与安装"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="state">离线游玩</span></button>
+<footer><div class="switch">
+<button id="spots" class="caption" aria-label="切换观景点"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><div><div id="place">浅草河岸</div><small id="count">01　/　04</small></div></button>
+</div>
+<button id="album" title="打开花火图鉴"><div><b>图鉴　<span id="score">0 / 7</span></b><div id="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg></button></footer>
+<div id="shoot"><button id="shutter" title="拍摄花火"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></button><span>拍摄</span></div></div>
+<div id="flash"></div>
+<aside id="result" aria-live="polite">
+<button id="dismiss" title="收起">×</button>
+<div class="summary"><button id="thumbBtn"><img id="thumb" alt="刚刚拍下的花火"></button><div><div id="badge"></div><div id="title"></div><div id="grade"></div></div></div>
+<div id="parts"></div><div class="actions"><button id="inspect">查看</button><button id="download">保存</button><button id="share">分享</button></div></aside><div id="notice"></div>
+<dialog id="panel"><button class="round" id="close" title="返回"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="content"></div></dialog>
+<div id="loading">隅田川　·　正在载入夜景</div><script src="./hanabi.js"></script></body></html>
+
